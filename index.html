@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Fazer Apresentações Escolares - Guia Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            height: 8px;
+            margin-top: 20px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: white;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        nav {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            color: #667eea;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            background: #667eea;
+            color: white;
+        }
+
+        .nav-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        main {
+            padding: 40px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 30px 0 15px 0;
+        }
+
+        h4 {
+            color: #555;
+            font-size: 1.2em;
+            margin: 20px 0 10px 0;
+        }
+
+        p, li {
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-left: 5px solid #f39c12;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(243, 156, 18, 0.2);
+        }
+
+        .tip-box h4 {
+            color: #d35400;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tip-box h4::before {
+            content: "💡";
+            font-size: 1.5em;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fab1a0 0%, #ff7675 100%);
+            border-left: 5px solid #d63031;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(214, 48, 49, 0.2);
+        }
+
+        .warning-box h4 {
+            color: #c0392b;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .warning-box h4::before {
+            content: "⚠️";
+            font-size: 1.5em;
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, #a8e6cf 0%, #74b9ff 100%);
+            border-left: 5px solid #0984e3;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(9, 132, 227, 0.2);
+        }
+
+        .example-box h4 {
+            color: #0652DD;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .example-box h4::before {
+            content: "📝";
+            font-size: 1.5em;
+        }
+
+        .step-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 15px;
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .nav-button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-button.prev {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .nav-button.next {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .nav-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .checklist {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .visual-example {
+            background: #f8f9fa;
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .slide-preview {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 40px;
+            margin: 20px auto;
+            max-width: 600px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .slide-preview.good {
+            border-left: 5px solid #27ae60;
+        }
+
+        .slide-preview.bad {
+            border-left: 5px solid #e74c3c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .color-sample {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .color-sample:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        footer p {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Como Fazer Apresentações Escolares</h1>
+            <p>Guia completo para alunos do 3.º ciclo</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </header>
+
+        <nav>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showSection(0)">Introdução</button>
+                <button class="nav-btn" onclick="showSection(1)">Antes de Começar</button>
+                <button class="nav-btn" onclick="showSection(2)">Estrutura</button>
+                <button class="nav-btn" onclick="showSection(3)">Design</button>
+                <button class="nav-btn" onclick="showSection(4)">Conteúdo</button>
+                <button class="nav-btn" onclick="showSection(5)">Imagens</button>
+                <button class="nav-btn" onclick="showSection(6)">Animações</button>
+                <button class="nav-btn" onclick="showSection(7)">Apresentar</button>
+                <button class="nav-btn" onclick="showSection(8)">Lista Final</button>
+            </div>
+        </nav>
+
+        <main>
+            <!-- Seção 0: Introdução -->
+            <section class="section active" id="section-0">
+                <h2>👋 Bem-vindo!</h2>
+                
+                <p>Este guia foi criado para te ensinar, passo a passo, como criar apresentações espetaculares para os teus trabalhos escolares. Quer uses o PowerPoint da Microsoft, o Google Slides ou o LibreOffice Impress, as técnicas são as mesmas!</p>
+
+                <h3>O que vais aprender:</h3>
+                <ul>
+                    <li><strong>Planear</strong> a tua apresentação antes de começar</li>
+                    <li><strong>Estruturar</strong> os diapositivos de forma lógica</li>
+                    <li><strong>Criar designs</strong> atrativos e profissionais</li>
+                    <li><strong>Adicionar conteúdo</strong> relevante e claro</li>
+                    <li><strong>Usar imagens</strong> e elementos visuais corretamente</li>
+                    <li><strong>Aplicar animações</strong> sem exagerar</li>
+                    <li><strong>Apresentar</strong> com confiança</li>
+                </ul>
+
+                <div class="tip-box">
+                    <h4>Dica Importante</h4>
+                    <p>Uma boa apresentação não é aquela que tem mais efeitos ou mais texto. É aquela que comunica a mensagem de forma clara, é fácil de entender e mantém a audiência interessada!</p>
+                </div>
+
+                <h3>Como usar este guia:</h3>
+                <ol>
+                    <li>Lê cada secção com atenção</li>
+                    <li>Segue os passos pela ordem apresentada</li>
+                    <li>Pratica cada técnica que aprenderes</li>
+                    <li>Usa a lista de verificação final antes de entregar</li>
+                </ol>
+
+                <div class="example-box">
+                    <h4>Antes de Começar</h4>
+                    <p>Este guia serve para PowerPoint, Google Slides e LibreOffice Impress. Os princípios são os mesmos em todos! Vamos começar?</p>
+                </div>
+            </section>
+
+            <!-- Seção 1: Antes de Começar -->
+            <section class="section" id="section-1">
+                <h2>📝 Antes de Começar: Planeamento</h2>
+                
+                <p>O erro mais comum é abrir o programa e começar logo a fazer diapositivos. <strong>Não faças isso!</strong> O planeamento é a parte mais importante.</p>
+
+                <div class="step-card">
+                    <h3><span class="step-number">1</span>Define o Tema e Objetivo</h3>
+                    <p>Responde a estas perguntas:</p>
+                    <ul>
+                        <li><strong>Qual é o tema do trabalho?</strong> (ex: O Sistema Solar, A Revolução Francesa, Fontes de Energia)</li>
+                        <li><strong>O que queres que a audiência aprenda?</strong> Qual é a mensagem principal?</li>
+                        <li><strong>Quanto tempo tens para apresentar?</strong> (5 minutos? 10 minutos? 15 minutos?)</li>
+                        <li><strong>Quem é a tua audiência?</strong> (colegas, professor, ambos?)</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">2</span>Faz um Esboço no Papel</h3>
+                    <p>Sim, no papel! Antes de abrir o computador:</p>
+                    <ol>
+                        <li>Pega numa folha e divide-a em retângulos (cada um representa um diapositivo)</li>
+                        <li>Escreve o título de cada diapositivo</li>
+                        <li>Anota as ideias principais que queres incluir em cada um</li>
+                        <li>Decide que imagens ou gráficos vais precisar</li>
+                    </ol>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Regra de Ouro</h4>
+                    <p><strong>1 minuto = 1 a 2 diapositivos</strong><br>
+                    Se tens 10 minutos para apresentar, precisas de cerca de 10-15 diapositivos no máximo. Não cries 30 diapositivos para uma apresentação de 10 minutos!</p>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">3</span>Reúne os Materiais</h3>
+                    <p>Antes de começar, certifica-te que tens:</p>
+                    <ul>
+                        <li>✅ Toda a informação do trabalho escrito</li>
+                        <li>✅ Imagens que queres usar (guarda-as numa pasta)</li>
+                        <li>✅ Gráficos ou tabelas necessários</li>
+                        <li>✅ Fontes das imagens (para colocar nos créditos)</li>
+                        <li>✅ Tempo dedicado (não faças tudo à pressa no último dia!)</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <h4>Exemplo de Planeamento</h4>
+                    <p><strong>Tema:</strong> Os Oceanos e a Poluição Marinha<br>
+                    <strong>Tempo:</strong> 8 minutos<br>
+                    <strong>Objetivo:</strong> Explicar como a poluição afeta os oceanos e o que podemos fazer<br>
+                    <strong>Número de diapositivos:</strong> 10-12</p>
+                    
+                    <p><strong>Estrutura planeada:</strong></p>
+                    <ol>
+                        <li>Título</li>
+                        <li>Introdução - Por que os oceanos são importantes</li>
+                        <li>O que é poluição marinha</li>
+                        <li>Tipos de poluição (plástico, químicos, petróleo)</li>
+                        <li>Dados e estatísticas</li>
+                        <li>Consequências para animais marinhos</li>
+                        <li>Consequências para humanos</li>
+                        <li>O que está a ser feito</li>
+                        <li>O que podemos fazer</li>
+                        <li>Conclusão</li>
+                        <li>Bibliografia/Créditos</li>
+                    </ol>
+                </div>
+
+                <div class="warning-box">
+                    <h4>Evita Estes Erros</h4>
+                    <ul>
+                        <li>❌ Começar sem planeamento</li>
+                        <li>❌ Fazer demasiados diapositivos</li>
+                        <li>❌ Não saber quanto tempo tens</li>
+                        <li>❌ Deixar tudo para a última hora</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Seção 2: Estrutura -->
+            <section class="section" id="section-2">
+                <h2>🏗️ Estrutura da Apresentação</h2>
+                
+                <p>Todas as boas apresentações seguem uma estrutura clara. Vamos construir a tua!</p>
+
+                <h3>Estrutura Base (Sempre Inclui)</h3>
+
+                <div class="step-card">
+                    <h3><span class="step-number">1</span>Diapositivo de Título</h3>
+                    <p>O primeiro diapositivo deve ter:</p>
+                    <ul>
+                        <li><strong>Título do trabalho</strong> (grande e claro)</li>
+                        <li><strong>Subtítulo</strong> (opcional, se necessário)</li>
+                        <li><strong>Nome(s) do(s) autor(es)</strong></li>
+                        <li><strong>Turma e número</strong></li>
+                        <li><strong>Disciplina</strong></li>
+                        <li><strong>Data</strong></li>
+                        <li><strong>Nome do professor</strong> (opcional)</li>
+                    </ul>
+                    
+                    <div class="visual-example">
+                        <div class="slide-preview good">
+                            <h2 style="color: #667eea; margin-bottom: 20px;">A Revolução Industrial</h2>
+                            <p style="color: #666; font-size: 0.9em;">Causas, Consequências e Impacto na Sociedade</p>
+                            <hr style="margin: 30px 0; border: none; border-top: 2px solid #eee;">
+                            <p style="font-size: 0.85em;">João Silva, nº 15 | Maria Santos, nº 20<br>
+                            8º A | História<br>
+                            15 de janeiro de 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">2</span>Índice ou Agenda</h3>
+                    <p>No segundo diapositivo, mostra o que vais apresentar:</p>
+                    <ul>
+                        <li>Lista os tópicos principais</li>
+                        <li>Mantém-no simples (3-6 tópicos)</li>
+                        <li>Usa números ou marcadores</li>
+                    </ul>
+                    
+                    <div class="visual-example">
+                        <div class="slide-preview good">
+                            <h3 style="color: #667eea;">Agenda</h3>
+                            <ol style="text-align: left; max-width: 400px; margin: 20px auto;">
+                                <li>Contexto Histórico</li>
+                                <li>Principais Invenções</li>
+                                <li>Mudanças na Sociedade</li>
+                                <li>Consequências Ambientais</li>
+                                <li>Legado Atual</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">3</span>Desenvolvimento</h3>
+                    <p>Os diapositivos do meio são onde desenvolves o tema. Segue estas regras:</p>
+                    
+                    <h4>Organização Lógica:</h4>
+                    <ul>
+                        <li><strong>Cronológica:</strong> do passado para o presente</li>
+                        <li><strong>Por importância:</strong> do mais importante para o menos</li>
+                        <li><strong>Por categorias:</strong> agrupa temas relacionados</li>
+                        <li><strong>Problema → Solução:</strong> apresenta um problema e depois soluções</li>
+                    </ul>
+
+                    <h4>Cada Diapositivo de Desenvolvimento Deve Ter:</h4>
+                    <ul>
+                        <li>✅ Um título claro</li>
+                        <li>✅ Uma ideia principal</li>
+                        <li>✅ Informação de apoio (texto, imagem, gráfico)</li>
+                        <li>✅ Espaço em branco (não encher tudo!)</li>
+                    </ul>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Regra dos 6x6</h4>
+                    <p>Não coloques mais de:</p>
+                    <ul>
+                        <li><strong>6 linhas</strong> de texto por diapositivo</li>
+                        <li><strong>6 palavras</strong> por linha</li>
+                    </ul>
+                    <p>Se precisas de mais texto, divide em dois diapositivos!</p>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">4</span>Conclusão</h3>
+                    <p>Penúltimo diapositivo - resume as ideias principais:</p>
+                    <ul>
+                        <li>Relembra os pontos-chave</li>
+                        <li>Apresenta uma mensagem final</li>
+                        <li>Pode incluir uma chamada à ação</li>
+                        <li>Mantém-no breve!</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">5</span>Bibliografia e Créditos</h3>
+                    <p>Último diapositivo - sempre obrigatório!</p>
+                    <ul>
+                        <li><strong>Fontes consultadas:</strong> livros, sites, artigos</li>
+                        <li><strong>Créditos de imagens:</strong> de onde vieram as fotos</li>
+                        <li><strong>Agradecimentos:</strong> se aplicável</li>
+                    </ul>
+
+                    <div class="visual-example">
+                        <div class="slide-preview">
+                            <h3 style="color: #667eea;">Bibliografia</h3>
+                            <div style="text-align: left; font-size: 0.8em; max-width: 500px; margin: 20px auto;">
+                                <p><strong>Fontes:</strong></p>
+                                <p>• Silva, J. (2023). <em>História da Revolução Industrial</em>. Lisboa: Editora XYZ.</p>
+                                <p>• www.historiapt.com/revolucao-industrial</p>
+                                <p style="margin-top: 20px;"><strong>Imagens:</strong></p>
+                                <p>• Unsplash.com (domínio público)</p>
+                                <p>• Wikimedia Commons</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>Erros Comuns de Estrutura</h4>
+                    <ul>
+                        <li>❌ Saltar diretamente para o conteúdo sem introdução</li>
+                        <li>❌ Não ter conclusão</li>
+                        <li>❌ Esquecer a bibliografia (plágio!)</li>
+                        <li>❌ Ordem confusa dos tópicos</li>
+                        <li>❌ Demasiada informação num só diapositivo</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Seção 3: Design -->
+            <section class="section" id="section-3">
+                <h2>🎨 Design e Aspeto Visual</h2>
+                
+                <p>O design da tua apresentação é muito importante! Um bom design ajuda a comunicar melhor e mantém a atenção da audiência.</p>
+
+                <h3>Escolher um Tema/Template</h3>
+
+                <div class="step-card">
+                    <h3><span class="step-number">1</span>Usa um Tema Profissional</h3>
+                    
+                    <h4>No PowerPoint:</h4>
+                    <ol>
+                        <li>Clica em <strong>"Design"</strong> no menu superior</li>
+                        <li>Escolhe um dos temas pré-definidos</li>
+                        <li>Evita temas muito coloridos ou infantis</li>
+                        <li>Prefere temas simples e limpos</li>
+                    </ol>
+
+                    <h4>No Google Slides:</h4>
+                    <ol>
+                        <li>Clica em <strong>"Tema"</strong> no menu superior</li>
+                        <li>Escolhe um tema da galeria</li>
+                        <li>Ou clica em <strong>"Importar tema"</strong> para usar um personalizado</li>
+                    </ol>
+
+                    <div class="tip-box">
+                        <h4>Recomendação</h4>
+                        <p>Para trabalhos escolares, escolhe temas:</p>
+                        <ul>
+                            <li>✅ Com fundo branco ou claro</li>
+                            <li>✅ Com letras escuras e legíveis</li>
+                            <li>✅ Simples e profissionais</li>
+                            <li>✅ Que não distraiam do conteúdo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Cores</h3>
+
+                <div class="step-card">
+                    <h3><span class="step-number">2</span>Escolhe uma Paleta de Cores</h3>
+                    <p>Não uses muitas cores diferentes! Escolhe 2-3 cores principais:</p>
+                    
+                    <h4>Regras de Cores:</h4>
+                    <ul>
+                        <li><strong>Cor principal:</strong> para títulos e destaques</li>
+                        <li><strong>Cor secundária:</strong> para subtítulos e elementos</li>
+                        <li><strong>Cor de texto:</strong> preto ou cinzento escuro</li>
+                        <li><strong>Fundo:</strong> branco, creme ou cinzento muito claro</li>
+                    </ul>
+
+                    <div class="visual-example">
+                        <p><strong>Exemplos de Paletas Boas para Trabalhos Escolares:</strong></p>
+                        <div class="color-palette">
+                            <div class="color-sample" style="background: #2c3e50;">Azul Escuro</div>
+                            <div class="color-sample" style="background: #3498db;">Azul Claro</div>
+                            <div class="color-sample" style="background: #ecf0f1; color: #333;">Fundo</div>
+                        </div>
+                        <div class="color-palette">
+                            <div class="color-sample" style="background: #27ae60;">Verde</div>
+                            <div class="color-sample" style="background: #f39c12;">Laranja</div>
+                            <div class="color-sample" style="background: #ffffff; color: #333; border: 2px solid #ddd;">Branco</div>
+                        </div>
+                        <div class="color-palette">
+                            <div class="color-sample" style="background: #8e44ad;">Roxo</div>
+                            <div class="color-sample" style="background: #e74c3c;">Vermelho</div>
+                            <div class="color-sample" style="background: #f8f9fa; color: #333; border: 2px solid #ddd;">Cinzento Claro</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>Evita Estas Combinações</h4>
+                    <ul>
+                        <li>❌ Texto vermelho em fundo verde (ou vice-versa)</li>
+                        <li>❌ Texto amarelo em fundo branco (não se vê!)</li>
+                        <li>❌ Mais de 4 cores diferentes</li>
+                        <li>❌ Cores muito berrantes ou fosforescentes</li>
+                        <li>❌ Texto claro em fundo claro</li>
+                    </ul>
+                </div>
+
+                <h3>Fontes (Tipos de Letra)</h3>
+
+                <div class="step-card">
+                    <h3><span class="step-number">3</span>Escolhe Fontes Legíveis</h3>
+                    
+                    <h4>Regras de Fontes:</h4>
+                    <ul>
+                        <li>Usa <strong>no máximo 2 fontes</strong> diferentes</li>
+                        <li>Uma para títulos, outra para texto normal</li>
+                        <li>Escolhe fontes <strong>sem serifa</strong> (mais fáceis de ler em ecrãs)</li>
+                    </ul>
+
+                    <h4>Fontes Recomendadas:</h4>
+                    <table>
+                        <tr>
+                            <th>Para Títulos</th>
+                            <th>Para Texto</th>
+                        </tr>
+                        <tr>
+                            <td>Arial Black</td>
+                            <td>Arial</td>
+                        </tr>
+                        <tr>
+                            <td>Calibri Bold</td>
+                            <td>Calibri</td>
+                        </tr>
+                        <tr>
+                            <td>Tahoma Bold</td>
+                            <td>Tahoma</td>
+                        </tr>
+                        <tr>
+                            <td>Verdana Bold</td>
+                            <td>Verdana</td>
+                        </tr>
+                        <tr>
+                            <td>Segoe UI Bold</td>
+                            <td>Segoe UI</td>
+                        </tr>
+                    </table>
+
+                    <h4>Tamanhos de Fonte:</h4>
+                    <ul>
+                        <li><strong>Título principal:</strong> 40-54 pontos</li>
+                        <li><strong>Subtítulos:</strong> 28-36 pontos</li>
+                        <li><strong>Texto normal:</strong> 20-28 pontos</li>
+                        <li><strong>Notas de rodapé:</strong> 14-18 pontos (mínimo!)</li>
+                    </ul>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Teste de Legibilidade</h4>
+                    <p>Afasta-te 2 metros do ecrã. Consegues ler tudo facilmente? Se não, a letra está pequena demais!</p>
+                </div>
+
+                <div class="warning-box">
+                    <h4>Fontes a Evitar</h4>
+                    <ul>
+                        <li>❌ Comic Sans (parece infantil)</li>
+                        <li>❌ Papyrus, Brush Script (difíceis de ler)</li>
+                        <li>❌ Times New Roman (melhor para documentos impressos)</li>
+                        <li>❌ Fontes decorativas ou manuscritas</li>
+                        <li>❌ Letras todas em MAIÚSCULAS (difícil de ler)</li>
+                    </ul>
+                </div>
+
+                <h3>Layout e Espaçamento</h3>
+
+                <div class="step-card">
+                    <h3><span class="step-number">4</span>Organiza o Espaço</h3>
+                    
+                    <h4>Princípios Básicos:</h4>
+                    <ul>
+                        <li><strong>Espaço em branco é bom!</strong> Não enchas o diapositivo</li>
+                        <li><strong>Alinhamento:</strong> Alinha texto à esquerda ou ao centro, não mistures</li>
+                        <li><strong>Margem:</strong> Deixa espaço nas bordas, não coles tudo às extremidades</li>
+                        <li><strong>Consistência:</strong> Mantém o mesmo layout em diapositivos semelhantes</li>
+                    </ul>
+
+                    <div class="visual-example">
+                        <p><strong>Exemplo BOM ✅</strong></p>
+                        <div class="slide-preview good">
+                            <h3 style="color: #2c3e50; text-align: left; margin-bottom: 25px;">Causas da Revolução Industrial</h3>
+                            <div style="text-align: left; line-height: 2; padding: 0 30px;">
+                                <p>• Avanços tecnológicos</p>
+                                <p>• Crescimento populacional</p>
+                                <p>• Disponibilidade de recursos</p>
+                            </div>
+                        </div>
+
+                        <p style="margin-top: 30px;"><strong>Exemplo MAU ❌</strong></p>
+                        <div class="slide-preview bad">
+                            <h3 style="color: red; font-size: 1em; margin-bottom: 5px;">Causas da Revolução Industrial</h3>
+                            <div style="font-size: 0.7em; line-height: 1.2;">
+                                <p>A Revolução Industrial foi um período de grande transformação que começou em Inglaterra no século XVIII e depois espalhou-se por toda a Europa e América. As causas foram: avanços tecnológicos importantes como a máquina a vapor inventada por James Watt, crescimento populacional que forneceu mão de obra, disponibilidade de recursos naturais como carvão e ferro, sistema político estável, acumulação de capital dos comerciantes, etc.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Regra de Ouro do Design</h4>
+                    <p><strong>"Menos é mais!"</strong><br>
+                    Um diapositivo simples e limpo é sempre melhor que um cheio de informação. A audiência deve conseguir ler e perceber em 3 segundos!</p>
+                </div>
+            </section>
+
+            <!-- Seção 4: Conteúdo -->
+            <section class="section" id="section-4">
+                <h2>📚 Conteúdo de Texto</h2>
+                
+                <p>O texto é a base da tua apresentação, mas não é um trabalho escrito! Vamos aprender a diferença.</p>
+
+                <h3>Texto vs. Apresentação</h3>
+
+                <div class="warning-box">
+                    <h4>Erro Mais Comum</h4>
+                    <p><strong>Copiar texto do trabalho escrito para os diapositivos!</strong></p>
+                    <p>A apresentação não é para ler, é para <em>apoiar</em> o que dizes. Os diapositivos são um suporte visual, não um livro!</p>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">1</span>Transforma Frases em Tópicos</h3>
+                    
+                    <h4>Como fazer:</h4>
+                    <ol>
+                        <li>Identifica as ideias principais</li>
+                        <li>Usa palavras-chave em vez de frases completas</li>
+                        <li>Remove palavras desnecessárias</li>
+                        <li>Usa marcadores (bullets) para listas</li>
+                    </ol>
+
+                    <div class="visual-example">
+                        <p><strong>❌ MAU (texto completo):</strong></p>
+                        <div class="slide-preview bad">
+                            <p style="font-size: 0.8em; text-align: left; padding: 0 20px;">
+                            "A fotossíntese é um processo químico muito importante que ocorre nas plantas. Durante este processo, as plantas utilizam a luz solar, o dióxido de carbono do ar e a água do solo para produzir glicose, que é o seu alimento, e oxigénio, que é libertado para a atmosfera. Este processo é essencial para a vida na Terra porque produz o oxigénio que respiramos."
+                            </p>
+                        </div>
+
+                        <p style="margin-top: 30px;"><strong>✅ BOM (tópicos):</strong></p>
+                        <div class="slide-preview good">
+                            <h3 style="color: #27ae60; margin-bottom: 20px;">Fotossíntese</h3>
+                            <div style="text-align: left; padding: 0 40px;">
+                                <p><strong>Ingredientes:</strong></p>
+                                <p>• Luz solar ☀️</p>
+                                <p>• Dióxido de carbono (CO₂)</p>
+                                <p>• Água (H₂O)</p>
+                                <p style="margin-top: 15px;"><strong>Resultado:</strong></p>
+                                <p>• Glicose (alimento)</p>
+                                <p>• Oxigénio (O₂)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">2</span>Escreve Títulos Eficazes</h3>
+                    
+                    <p>Cada diapositivo precisa de um bom título!</p>
+                    
+                    <h4>Títulos BONS são:</h4>
+                    <ul>
+                        <li><strong>Claros:</strong> dizem exatamente do que trata o diapositivo</li>
+                        <li><strong>Curtos:</strong> máximo de 8 palavras</li>
+                        <li><strong>Informativos:</strong> não genéricos</li>
+                        <li><strong>Consistentes:</strong> mesmo estilo em toda a apresentação</li>
+                    </ul>
+
+                    <h4>Exemplos:</h4>
+                    <table>
+                        <tr>
+                            <th>❌ Título Mau</th>
+                            <th>✅ Título Bom</th>
+                        </tr>
+                        <tr>
+                            <td>Informação</td>
+                            <td>Características dos Mamíferos</td>
+                        </tr>
+                        <tr>
+                            <td>Dados</td>
+                            <td>População Mundial: 1950-2020</td>
+                        </tr>
+                        <tr>
+                            <td>Parte 2</td>
+                            <td>Causas da 1ª Guerra Mundial</td>
+                        </tr>
+                        <tr>
+                            <td>Continuação</td>
+                            <td>Consequências da Revolução</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">3</span>Usa Hierarquia Visual</h3>
+                    
+                    <p>Ajuda a audiência a perceber o que é mais importante:</p>
+                    
+                    <ul>
+                        <li><strong>Negrito:</strong> para palavras-chave importantes</li>
+                        <li><strong>Cor:</strong> para destacar (mas não abuses!)</li>
+                        <li><strong>Tamanho:</strong> maior = mais importante</li>
+                        <li><strong>Níveis:</strong> usa subtópicos quando necessário</li>
+                    </ul>
+
+                    <div class="visual-example">
+                        <div class="slide-preview good">
+                            <h3 style="color: #2c3e50;">Tipos de Energia Renovável</h3>
+                            <div style="text-align: left; padding: 0 40px; line-height: 1.8;">
+                                <p><strong>Solar</strong></p>
+                                <p style="margin-left: 20px; font-size: 0.9em;">→ Painéis fotovoltaicos</p>
+                                <p style="margin-left: 20px; font-size: 0.9em;">→ Aquecimento de água</p>
+                                <p style="margin-top: 10px;"><strong>Eólica</strong></p>
+                                <p style="margin-left: 20px; font-size: 0.9em;">→ Turbinas em terra e mar</p>
+                                <p style="margin-top: 10px;"><strong>Hídrica</strong></p>
+                                <p style="margin-left: 20px; font-size: 0.9em;">→ Barragens e centrais</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Números e Estatísticas</h4>
+                    <p>Quando apresentares números:</p>
+                    <ul>
+                        <li>✅ Usa gráficos em vez de tabelas quando possível</li>
+                        <li>✅ Arredonda números (82,7% → 83%)</li>
+                        <li>✅ Usa comparações ("3x maior que...")</li>
+                        <li>✅ Destaca os números com tamanho ou cor</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">4</span>Usa Linguagem Adequada</h3>
+                    
+                    <h4>Regras de Escrita:</h4>
+                    <ul>
+                        <li><strong>Tom formal mas acessível</strong> (não uses calão)</li>
+                        <li><strong>Verbos na 3ª pessoa</strong> ou impessoal</li>
+                        <li><strong>Frases curtas e diretas</strong></li>
+                        <li><strong>Sem erros ortográficos!</strong> (revê sempre)</li>
+                        <li><strong>Termos científicos explicados</strong> se necessário</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <h4>Erros Comuns de Conteúdo</h4>
+                    <ul>
+                        <li>❌ Parágrafos longos</li>
+                        <li>❌ Frases completas em vez de tópicos</li>
+                        <li>❌ Demasiado texto num diapositivo</li>
+                        <li>❌ Informação irrelevante ou repetida</li>
+                        <li>❌ Texto pequeno demais</li>
+                        <li>❌ Abreviaturas sem explicação</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <h4>Checklist de Conteúdo</h4>
+                    <p>Antes de passares ao próximo diapositivo, verifica:</p>
+                    <ul>
+                        <li>☑️ O título é claro?</li>
+                        <li>☑️ Tenho menos de 6 linhas de texto?</li>
+                        <li>☑️ Usei tópicos em vez de parágrafos?</li>
+                        <li>☑️ Todas as palavras são necessárias?</li>
+                        <li>☑️ O texto está legível (tamanho e cor)?</li>
+                        <li>☑️ Não há erros ortográficos?</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Seção 5: Imagens -->
+            <section class="section" id="section-5">
+                <h2>🖼️ Imagens e Elementos Visuais</h2>
+                
+                <p>Uma imagem vale mais que mil palavras! Vamos aprender a usar imagens corretamente.</p>
+
+                <h3>Escolher Imagens</h3>
+
+                <div class="step-card">
+                    <h3><span class="step-number">1</span>Onde Encontrar Imagens</h3>
+                    
+                    <h4>⚠️ MUITO IMPORTANTE: Direitos de Autor!</h4>
+                    <p>Não podes simplesmente pesquisar no Google Imagens e usar qualquer foto! Isso é ilegal.</p>
+                    
+                    <h4>Fontes Seguras e Gratuitas:</h4>
+                    <ul>
+                        <li><strong>Unsplash</strong> (unsplash.com) - fotos profissionais gratuitas</li>
+                        <li><strong>Pexels</strong> (pexels.com) - grande variedade</li>
+                        <li><strong>Pixabay</strong> (pixabay.com) - imagens e ilustrações</li>
+                        <li><strong>Wikimedia Commons</strong> - imagens educacionais</li>
+                        <li><strong>Flickr</strong> - filtrar por licença Creative Commons</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <h4>Como Citar Imagens</h4>
+                        <p>No diapositivo final (Bibliografia), inclui:</p>
+                        <p style="font-size: 0.9em; margin-top: 10px;">
+                        <strong>Formato:</strong> "Nome da foto" por Autor, via [Nome do Site]<br>
+                        <strong>Exemplo:</strong> "Sunset Beach" por John Doe, via Unsplash
+                        </p>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">2</span>Escolher Boas Imagens</h3>
+                    
+                    <h4>Critérios de Seleção:</h4>
+                    <ul>
+                        <li><strong>Relevância:</strong> imagem relacionada com o conteúdo</li>
+                        <li><strong>Qualidade:</strong> alta resolução, não pixelizada</li>
+                        <li><strong>Simplicidade:</strong> foco claro, não muito caótica</li>
+                        <li><strong>Profissionalismo:</strong> adequada para contexto escolar</li>
+                        <li><strong>Originalidade:</strong> evita clipart básico</li>
+                    </ul>
+
+                    <div class="warning-box">
+                        <h4>Evita</h4>
+                        <ul>
+                            <li>❌ Imagens com marca de água</li>
+                            <li>❌ Fotos de má qualidade ou desfocadas</li>
+                            <li>❌ Memes ou imagens humorísticas (a não ser que seja apropriado)</li>
+                            <li>❌ Clipart antigo e amador</li>
+                            <li>❌ Imagens com texto sobreposto</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Inserir e Formatar Imagens</h3>
+
+                <div class="step-card">
+                    <h3><span class="step-number">3</span>Como Inserir (PowerPoint/Slides)</h3>
+                    
+                    <h4>PowerPoint:</h4>
+                    <ol>
+                        <li>Clica em <strong>"Inserir"</strong> → <strong>"Imagens"</strong></li>
+                        <li>Escolhe <strong>"Este Dispositivo"</strong> e seleciona a imagem</li>
+                        <li>A imagem aparece no diapositivo</li>
+                    </ol>
+
+                    <h4>Google Slides:</h4>
+                    <ol>
+                        <li>Clica em <strong>"Inserir"</strong> → <strong>"Imagem"</strong></li>
+                        <li>Escolhe de onde vem (computador, Drive, URL)</li>
+                        <li>Seleciona e insere</li>
+                    </ol>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">4</span>Posicionar e Dimensionar</h3>
+                    
+                    <h4>Regras de Posicionamento:</h4>
+                    <ul>
+                        <li><strong>Não tapes o texto!</strong> Deixa espaço</li>
+                        <li><strong>Alinha corretamente:</strong> usa as linhas guia</li>
+                        <li><strong>Mantém proporções:</strong> não esticas a imagem</li>
+                        <li><strong>Tamanho adequado:</strong> nem muito grande nem muito pequena</li>
+                    </ul>
+
+                    <h4>Como Redimensionar Corretamente:</h4>
+                    <ol>
+                        <li>Clica na imagem</li>
+                        <li>Aparecerão <strong>pontos de controlo</strong> nos cantos e lados</li>
+                        <li><strong>Usa os cantos!</strong> (mantém a proporção)</li>
+                        <li>Mantém pressionada a tecla <strong>Shift</strong> ao arrastar</li>
+                        <li>Não uses os pontos dos lados (distorce a imagem)</li>
+                    </ol>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">5</span>Layouts com Imagens</h3>
+                    
+                    <h4>Opção 1: Imagem de Fundo</h4>
+                    <ul>
+                        <li>Imagem ocupa todo o diapositivo</li>
+                        <li>Texto sobreposto (com fundo semi-transparente se necessário)</li>
+                        <li>Bom para diapositivo de título ou seção</li>
+                    </ul>
+
+                    <h4>Opção 2: Imagem Lateral</h4>
+                    <ul>
+                        <li>Imagem ocupa metade do diapositivo</li>
+                        <li>Texto na outra metade</li>
+                        <li>Layout equilibrado e profissional</li>
+                    </ul>
+
+                    <h4>Opção 3: Imagem Complementar</h4>
+                    <ul>
+                        <li>Imagem menor, num canto ou zona específica</li>
+                        <li>Complementa o texto principal</li>
+                        <li>Não domina o diapositivo</li>
+                    </ul>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Consistência Visual</h4>
+                    <p>Mantém o mesmo estilo de imagens em toda a apresentação:</p>
+                    <ul>
+                        <li>Se usas fotografias, usa sempre fotografias</li>
+                        <li>Se usas ilustrações, mantém o estilo</li>
+                        <li>Não mistures estilos muito diferentes</li>
+                    </ul>
+                </div>
+
+                <h3>Outros Elementos Visuais</h3>
+
+                <div class="step-card">
+                    <h3><span class="step-number">6</span>Gráficos e Tabelas</h3>
+                    
+                    <h4>Quando Usar Gráficos:</h4>
+                    <ul>
+                        <li>Para mostrar <strong>tendências</strong> ao longo do tempo → Gráfico de linhas</li>
+                        <li>Para <strong>comparar valores</strong> → Gráfico de barras</li>
+                        <li>Para mostrar <strong>proporções</strong> → Gráfico circular (pizza)</li>
+                        <li>Para mostrar <strong>relações</strong> → Gráfico de dispersão</li>
+                    </ul>
+
+                    <h4>Como Inserir (PowerPoint):</h4>
+                    <ol>
+                        <li>Clica em <strong>"Inserir"</strong> → <strong>"Gráfico"</strong></li>
+                        <li>Escolhe o tipo de gráfico</li>
+                        <li>Abre uma folha Excel para inserir os dados</li>
+                        <li>Edita o gráfico (cores, título, legendas)</li>
+                    </ol>
+
+                    <div class="tip-box">
+                        <h4>Dica para Gráficos</h4>
+                        <ul>
+                            <li>✅ Título claro no gráfico</li>
+                            <li>✅ Legendas visíveis</li>
+                            <li>✅ Cores contrastantes</li>
+                            <li>✅ Remove elementos desnecessários</li>
+                            <li>✅ Tamanho de fonte adequado</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">7</span>Ícones e Formas</h3>
+                    
+                    <p>Podes usar ícones e formas para tornar a apresentação mais visual:</p>
+                    
+                    <h4>PowerPoint:</h4>
+                    <ul>
+                        <li><strong>"Inserir"</strong> → <strong>"Ícones"</strong> (versões recentes)</li>
+                        <li><strong>"Inserir"</strong> → <strong>"Formas"</strong> (retângulos, setas, etc.)</li>
+                    </ul>
+
+                    <h4>Google Slides:</h4>
+                    <ul>
+                        <li><strong>"Inserir"</strong> → <strong>"Desenho"</strong></li>
+                        <li>Ou procura ícones gratuitos em Flaticon.com</li>
+                    </ul>
+
+                    <h4>Usos Comuns:</h4>
+                    <ul>
+                        <li>📊 Ícones para representar conceitos</li>
+                        <li>➡️ Setas para mostrar progressão ou relação</li>
+                        <li>⬜ Caixas para organizar informação</li>
+                        <li>✓ Símbolos para vantagens/desvantagens</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <h4>Erros Comuns com Imagens</h4>
+                    <ul>
+                        <li>❌ Imagem esticada ou distorcida</li>
+                        <li>❌ Demasiadas imagens num diapositivo</li>
+                        <li>❌ Imagem que não tem relação com o conteúdo</li>
+                        <li>❌ Baixa resolução (pixelizada)</li>
+                        <li>❌ Não citar a fonte das imagens</li>
+                        <li>❌ Texto ilegível sobre imagem</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Seção 6: Animações -->
+            <section class="section" id="section-6">
+                <h2>✨ Animações e Transições</h2>
+                
+                <p>As animações podem tornar a apresentação mais dinâmica, mas cuidado: é muito fácil exagerar!</p>
+
+                <div class="warning-box">
+                    <h4>⚠️ Regra de Ouro das Animações</h4>
+                    <p><strong>"Menos é mais!"</strong></p>
+                    <p>Usa animações para <em>melhorar</em> a apresentação, não para impressionar com efeitos. Se uma animação não tem propósito, não a uses!</p>
+                </div>
+
+                <h3>Transições entre Diapositivos</h3>
+
+                <div class="step-card">
+                    <h3><span class="step-number">1</span>O Que São Transições</h3>
+                    
+                    <p>Transições são os efeitos quando passas de um diapositivo para outro.</p>
+                    
+                    <h4>Como Adicionar (PowerPoint):</h4>
+                    <ol>
+                        <li>Clica no separador <strong>"Transições"</strong></li>
+                        <li>Escolhe uma transição da lista</li>
+                        <li>Define a duração (recomendado: 0,5 a 1 segundo)</li>
+                        <li>Clica em <strong>"Aplicar a Tudo"</strong> para usar em todos os diapositivos</li>
+                    </ol>
+
+                    <h4>Google Slides:</h4>
+                    <ol>
+                        <li>Seleciona o diapositivo</li>
+                        <li>Clica em <strong>"Transição"</strong> no menu</li>
+                        <li>Escolhe o efeito no painel lateral</li>
+                        <li>Define a velocidade</li>
+                    </ol>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">2</span>Transições Recomendadas</h3>
+                    
+                    <h4>Para Trabalhos Escolares, Usa:</h4>
+                    <table>
+                        <tr>
+                            <th>Transição</th>
+                            <th>Quando Usar</th>
+                        </tr>
+                        <tr>
+                            <td>✅ Dissolver (Fade)</td>
+                            <td>Sempre adequada, suave e profissional</td>
+                        </tr>
+                        <tr>
+                            <td>✅ Empurrar (Push)</td>
+                            <td>Para progressão lógica de conteúdo</td>
+                        </tr>
+                        <tr>
+                            <td>✅ Limpar (Wipe)</td>
+                            <td>Simples e eficaz</td>
+                        </tr>
+                        <tr>
+                            <td>✅ Nenhuma</td>
+                            <td>Também é uma boa opção!</td>
+                        </tr>
+                    </table>
+
+                    <h4>❌ Evita Estas Transições:</h4>
+                    <ul>
+                        <li>❌ Cubo, Virar, Porta - demasiado elaboradas</li>
+                        <li>❌ Aleatória - inconsistente</li>
+                        <li>❌ Som - irritante e não profissional</li>
+                        <li>❌ Efeitos 3D - distraem</li>
+                    </ul>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Consistência</h4>
+                    <p>Usa a <strong>mesma transição</strong> em toda a apresentação! Não uses transições diferentes em cada diapositivo - fica confuso e pouco profissional.</p>
+                </div>
+
+                <h3>Animações de Objetos</h3>
+
+                <div class="step-card">
+                    <h3><span class="step-number">3</span>Quando Usar Animações</h3>
+                    
+                    <p>Animações de objetos fazem elementos aparecerem, moverem-se ou desaparecerem dentro de um diapositivo.</p>
+                    
+                    <h4>Usos Legítimos:</h4>
+                    <ul>
+                        <li>✅ <strong>Revelar informação progressivamente</strong> (um tópico de cada vez)</li>
+                        <li>✅ <strong>Destacar elementos importantes</strong></li>
+                        <li>✅ <strong>Mostrar sequências ou processos</strong> passo a passo</li>
+                        <li>✅ <strong>Controlar o ritmo</strong> da apresentação</li>
+                    </ul>
+
+                    <h4>❌ NÃO uses animações para:</h4>
+                    <ul>
+                        <li>❌ "Enfeitar" sem propósito</li>
+                        <li>❌ Cada palavra ou frase</li>
+                        <li>❌ Todos os objetos no diapositivo</li>
+                        <li>❌ Impressionar com efeitos elaborados</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">4</span>Como Adicionar Animações</h3>
+                    
+                    <h4>PowerPoint:</h4>
+                    <ol>
+                        <li>Seleciona o objeto (texto, imagem, forma)</li>
+                        <li>Clica em <strong>"Animações"</strong></li>
+                        <li>Escolhe um efeito</li>
+                        <li>Define as opções:
+                            <ul>
+                                <li><strong>Início:</strong> Com clique / Após anterior / Com anterior</li>
+                                <li><strong>Duração:</strong> 0,5 a 1 segundo</li>
+                                <li><strong>Atraso:</strong> se necessário</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <h4>Google Slides:</h4>
+                    <ol>
+                        <li>Seleciona o objeto</li>
+                        <li>Clica em <strong>"Inserir"</strong> → <strong>"Animação"</strong></li>
+                        <li>Configura no painel lateral</li>
+                    </ol>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">5</span>Animações Recomendadas</h3>
+                    
+                    <h4>Simples e Profissionais:</h4>
+                    <table>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Animação</th>
+                            <th>Uso</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Entrada</strong></td>
+                            <td>Aparecer / Dissolver</td>
+                            <td>Fazer texto aparecer progressivamente</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Entrada</strong></td>
+                            <td>Deslizar</td>
+                            <td>Trazer elementos de forma suave</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ênfase</strong></td>
+                            <td>Aumentar/Diminuir</td>
+                            <td>Destacar elementos importantes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ênfase</strong></td>
+                            <td>Mudar cor</td>
+                            <td>Realçar palavras-chave</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="example-box">
+                    <h4>Exemplo Prático: Revelar Tópicos</h4>
+                    <p>Imagina um diapositivo com 4 tópicos importantes. Em vez de mostrar tudo de uma vez:</p>
+                    <ol>
+                        <li>Anima cada tópico individualmente</li>
+                        <li>Usa "Aparecer" ou "Dissolver"</li>
+                        <li>Define para <strong>"Com clique"</strong></li>
+                        <li>Duração: 0,5 segundos</li>
+                    </ol>
+                    <p><strong>Resultado:</strong> Controlas o ritmo, a audiência foca-se num tópico de cada vez, e tu falas sobre cada ponto antes de revelar o próximo!</p>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">6</span>Controlos de Tempo</h3>
+                    
+                    <h4>Opções de Início:</h4>
+                    <ul>
+                        <li><strong>Com clique:</strong> Animação inicia quando clicas ou pressionas espaço
+                            <ul><li>→ Melhor para apresentações, dá-te controlo</li></ul>
+                        </li>
+                        <li><strong>Com anterior:</strong> Inicia ao mesmo tempo que a animação anterior
+                            <ul><li>→ Para elementos que aparecem juntos</li></ul>
+                        </li>
+                        <li><strong>Após anterior:</strong> Inicia automaticamente após a animação anterior
+                            <ul><li>→ Para sequências automáticas</li></ul>
+                        </li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <h4>Recomendação</h4>
+                        <p>Usa principalmente <strong>"Com clique"</strong> para teres controlo total durante a apresentação. Animações automáticas podem correr mal se falares mais devagar ou rápido do que planeaste!</p>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>Os 10 Mandamentos das Animações</h4>
+                    <ol>
+                        <li>Usa animações apenas quando têm propósito</li>
+                        <li>Menos é mais - não animes tudo</li>
+                        <li>Mantém as animações rápidas (0,5-1 seg)</li>
+                        <li>Usa os mesmos efeitos consistentemente</li>
+                        <li>Evita efeitos sonoros</li>
+                        <li>Não uses efeitos "engraçados" (saltar, girar, zoom louco)</li>
+                        <li>Testa as animações antes de apresentar</li>
+                        <li>Prefere "Com clique" para ter controlo</li>
+                        <li>Não animes o título do diapositivo</li>
+                        <li>Se não sabes se uma animação é necessária, não a uses!</li>
+                    </ol>
+                </div>
+
+                <div class="example-box">
+                    <h4>Teste Final</h4>
+                    <p>Mostra a tua apresentação a um colega. Se ele disser "uau, que animações fixes!", provavelmente exageraste. Se ele disser "a apresentação estava muito clara e fácil de seguir", acertaste! 🎯</p>
+                </div>
+            </section>
+
+            <!-- Seção 7: Apresentar -->
+            <section class="section" id="section-7">
+                <h2>🎤 Como Apresentar</h2>
+                
+                <p>A apresentação não é só os diapositivos - é principalmente <strong>tu</strong>! Vamos preparar-te para apresentares com confiança.</p>
+
+                <h3>Antes da Apresentação</h3>
+
+                <div class="step-card">
+                    <h3><span class="step-number">1</span>Prepara-te Bem</h3>
+                    
+                    <h4>Estudo e Prática:</h4>
+                    <ul>
+                        <li><strong>Conhece o conteúdo:</strong> Não leias os diapositivos! Sabe explicar cada tópico com as tuas palavras</li>
+                        <li><strong>Pratica em voz alta:</strong> Pelo menos 3 vezes completas</li>
+                        <li><strong>Cronometra:</strong> Certifica-te que cabes no tempo</li>
+                        <li><strong>Pratica com família/amigos:</strong> Pede feedback</li>
+                        <li><strong>Grava-te:</strong> Vê como te moves e falas (opcional mas útil)</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">2</span>Notas de Apoio</h3>
+                    
+                    <p>Podes ter notas, mas usa-as bem!</p>
+                    
+                    <h4>✅ Boas Notas:</h4>
+                    <ul>
+                        <li>Palavras-chave para lembrar tópicos</li>
+                        <li>Números ou dados específicos</li>
+                        <li>Ordem dos pontos principais</li>
+                        <li>Exemplos que queres dar</li>
+                    </ul>
+
+                    <h4>❌ Más Notas:</h4>
+                    <ul>
+                        <li>Texto completo para ler</li>
+                        <li>Informação que já está nos diapositivos</li>
+                        <li>Demasiada informação</li>
+                    </ul>
+
+                    <h4>Como Usar Notas do Apresentador:</h4>
+                    <p><strong>PowerPoint:</strong> Vista "Apresentador" (mostra notas só para ti)<br>
+                    <strong>Google Slides:</strong> Vista de apresentador com notas<br>
+                    <strong>Papel:</strong> Ficha pequena com palavras-chave</p>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">3</span>Preparação Técnica</h3>
+                    
+                    <h4>Dia Antes:</h4>
+                    <ul>
+                        <li>✅ Testa a apresentação no computador que vais usar</li>
+                        <li>✅ Verifica que todas as imagens aparecem</li>
+                        <li>✅ Testa as animações</li>
+                        <li>✅ Leva uma cópia de segurança (pen USB, email, cloud)</li>
+                        <li>✅ Exporta para PDF (caso haja problemas técnicos)</li>
+                    </ul>
+
+                    <h4>No Dia:</h4>
+                    <ul>
+                        <li>✅ Chega cedo para configurar</li>
+                        <li>✅ Abre a apresentação e deixa no 1º diapositivo</li>
+                        <li>✅ Ajusta o volume se tiveres som</li>
+                        <li>✅ Testa o ponteiro/comando se vais usar</li>
+                    </ul>
+                </div>
+
+                <h3>Durante a Apresentação</h3>
+
+                <div class="step-card">
+                    <h3><span class="step-number">4</span>Comunicação Verbal</h3>
+                    
+                    <h4>Voz:</h4>
+                    <ul>
+                        <li><strong>Volume:</strong> Fala alto e claro para todos ouvirem</li>
+                        <li><strong>Ritmo:</strong> Não fales demasiado depressa! Faz pausas</li>
+                        <li><strong>Tom:</strong> Varia a entoação, não fales de forma monótona</li>
+                        <li><strong>Pronúncia:</strong> Articula bem as palavras</li>
+                        <li><strong>Entusiasmo:</strong> Mostra interesse pelo tema!</li>
+                    </ul>
+
+                    <div class="warning-box">
+                        <h4>Evita</h4>
+                        <ul>
+                            <li>❌ "Ééé", "Hmmm", "Tipo", "Pronto" - vícios de linguagem</li>
+                            <li>❌ Falar virado para o ecrã em vez da audiência</li>
+                            <li>❌ Ler os diapositivos palavra por palavra</li>
+                            <li>❌ Falar demasiado baixo ou rápido</li>
+                            <li>❌ Pedir desculpa por erros antes de começar</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">5</span>Linguagem Corporal</h3>
+                    
+                    <h4>Postura:</h4>
+                    <ul>
+                        <li>✅ Fica de pé, direito, mas relaxado</li>
+                        <li>✅ Pés afastados à largura dos ombros (estabilidade)</li>
+                        <li>✅ Não te apoies na secretária ou parede</li>
+                        <li>✅ Podes movimentar-te um pouco, mas não exageres</li>
+                    </ul>
+
+                    <h4>Gestos:</h4>
+                    <ul>
+                        <li>✅ Usa as mãos naturalmente para enfatizar</li>
+                        <li>✅ Aponta para elementos importantes no ecrã</li>
+                        <li>✅ Mantém as mãos visíveis, não nos bolsos</li>
+                        <li>❌ Não cruzes os braços</li>
+                        <li>❌ Não mexas em canetas, cabelo ou roupa</li>
+                    </ul>
+
+                    <h4>Contacto Visual:</h4>
+                    <ul>
+                        <li>Olha para a audiência, não para o ecrã</li>
+                        <li>Se fores nervoso, olha para pontos diferentes da sala</li>
+                        <li>Inclui o professor e os colegas</li>
+                        <li>Não fixes o olhar numa só pessoa</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">6</span>Estrutura da Fala</h3>
+                    
+                    <h4>Introdução (30 segundos - 1 minuto):</h4>
+                    <ol>
+                        <li><strong>Cumprimenta:</strong> "Bom dia/Boa tarde"</li>
+                        <li><strong>Apresenta-te:</strong> Nome(s) do(s) autor(es)</li>
+                        <li><strong>Anuncia o tema:</strong> "Hoje vamos falar sobre..."</li>
+                        <li><strong>Dá contexto:</strong> Por que é importante/interessante</li>
+                        <li><strong>Preview:</strong> "Vamos abordar X pontos..."</li>
+                    </ol>
+
+                    <h4>Desenvolvimento:</h4>
+                    <ul>
+                        <li><strong>Navega claramente:</strong> "Passando ao próximo ponto..."</li>
+                        <li><strong>Explica os diapositivos:</strong> Não leias, explica!</li>
+                        <li><strong>Dá exemplos:</strong> Torna concreto</li>
+                        <li><strong>Faz ligações:</strong> Entre diferentes tópicos</li>
+                        <li><strong>Verifica o tempo:</strong> Ajusta se necessário</li>
+                    </ul>
+
+                    <h4>Conclusão (30 segundos - 1 minuto):</h4>
+                    <ol>
+                        <li><strong>Sinaliza:</strong> "Para concluir...", "Em resumo..."</li>
+                        <li><strong>Resume:</strong> Pontos principais</li>
+                        <li><strong>Mensagem final:</strong> O que queres que fiquem a saber</li>
+                        <li><strong>Agradece:</strong> "Obrigado/a pela atenção"</li>
+                        <li><strong>Perguntas:</strong> "Estou disponível para responder a perguntas"</li>
+                    </ol>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">7</span>Gerir Perguntas</h3>
+                    
+                    <h4>Como Responder:</h4>
+                    <ol>
+                        <li><strong>Ouve atentamente</strong> a pergunta completa</li>
+                        <li><strong>Repete ou parafraseia</strong> para confirmar: "Está a perguntar se..."</li>
+                        <li><strong>Pensa antes de responder</strong> (pausa de 2-3 seg está bem!)</li>
+                        <li><strong>Responde de forma clara e concisa</strong></li>
+                        <li><strong>Se não souberes:</strong> "Boa pergunta! Não tenho a certeza, mas posso pesquisar e responder depois"</li>
+                    </ol>
+
+                    <div class="tip-box">
+                        <h4>Nervosismo é Normal!</h4>
+                        <p>Toda a gente fica nervosa. Truques para gerir:</p>
+                        <ul>
+                            <li>Respira fundo antes de começar</li>
+                            <li>Lembra-te: conheces o tema melhor que a audiência!</li>
+                            <li>Foca-te na mensagem, não em ti</li>
+                            <li>Um erro pequeno não é problema, continua</li>
+                            <li>A prática traz confiança</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h3><span class="step-number">8</span>Problemas Técnicos</h3>
+                    
+                    <h4>Se Algo Correr Mal:</h4>
+                    <ul>
+                        <li><strong>Mantém a calma</strong> - não entres em pânico</li>
+                        <li><strong>Computador não liga:</strong> Usa a cópia de segurança</li>
+                        <li><strong>Ficheiro não abre:</strong> Usa o PDF</li>
+                        <li><strong>Projetor não funciona:</strong> Descreve os diapositivos, usa o quadro</li>
+                        <li><strong>Internet cai:</strong> Por isso tens tudo guardado offline!</li>
+                    </ul>
+
+                    <p>O importante é o <strong>conteúdo</strong> que sabes, não a tecnologia!</p>
+                </div>
+
+                <div class="example-box">
+                    <h4>Frases Úteis Durante a Apresentação</h4>
+                    <ul>
+                        <li>"Como podem ver neste diapositivo..."</li>
+                        <li>"Este gráfico mostra que..."</li>
+                        <li>"Um exemplo disto é..."</li>
+                        <li>"É importante notar que..."</li>
+                        <li>"Passando ao próximo ponto..."</li>
+                        <li>"Relacionando isto com o que dissemos antes..."</li>
+                        <li>"Para terminar, gostaria de realçar..."</li>
+                    </ul>
+                </div>
+
+                <div class="checklist">
+                    <h4>Checklist Final - Dia da Apresentação</h4>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-7-1">
+                        <label for="check-7-1">Ficheiro testado e a funcionar</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-7-2">
+                        <label for="check-7-2">Cópia de segurança preparada</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-7-3">
+                        <label for="check-7-3">Notas organizadas (se vais usar)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-7-4">
+                        <label for="check-7-4">Sei quanto tempo tenho</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-7-5">
+                        <label for="check-7-5">Pratiquei pelo menos 3 vezes</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-7-6">
+                        <label for="check-7-6">Sei responder a perguntas sobre o tema</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-7-7">
+                        <label for="check-7-7">Respirei fundo e estou preparado/a! 💪</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção 8: Lista Final -->
+            <section class="section" id="section-8">
+                <h2>✅ Lista de Verificação Final</h2>
+                
+                <p>Antes de dares a apresentação por concluída, verifica todos estes pontos!</p>
+
+                <h3>Estrutura e Organização</h3>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-1">
+                        <label for="check-1">A apresentação tem diapositivo de título com todas as informações</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-2">
+                        <label for="check-2">Existe um índice ou agenda (2º diapositivo)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-3">
+                        <label for="check-3">O conteúdo está organizado de forma lógica</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-4">
+                        <label for="check-4">Há um diapositivo de conclusão</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-5">
+                        <label for="check-5">O último diapositivo tem bibliografia e créditos</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-6">
+                        <label for="check-6">O número de diapositivos é adequado ao tempo (1-2 por minuto)</label>
+                    </div>
+                </div>
+
+                <h3>Design Visual</h3>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-8">
+                        <label for="check-8">O tema/template é profissional e adequado</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-9">
+                        <label for="check-9">Uso no máximo 3-4 cores diferentes</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-10">
+                        <label for="check-10">Há bom contraste entre texto e fundo</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-11">
+                        <label for="check-11">As fontes são legíveis (sans-serif, tamanho adequado)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-12">
+                        <label for="check-12">Uso no máximo 2 tipos de letra diferentes</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-13">
+                        <label for="check-13">O design é consistente em todos os diapositivos</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-14">
+                        <label for="check-14">Há espaço em branco suficiente</label>
+                    </div>
+                </div>
+
+                <h3>Conteúdo de Texto</h3>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-15">
+                        <label for="check-15">Cada diapositivo tem título claro</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-16">
+                        <label for="check-16">Uso tópicos em vez de parágrafos</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-17">
+                        <label for="check-17">Respeito a regra 6x6 (máx. 6 linhas, 6 palavras/linha)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-18">
+                        <label for="check-18">O texto é legível a 2 metros de distância</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-19">
+                        <label for="check-19">Não há erros ortográficos ou gramaticais</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-20">
+                        <label for="check-20">A linguagem é adequada (formal mas acessível)</label>
+                    </div>
+                </div>
+
+                <h3>Imagens e Elementos Visuais</h3>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-21">
+                        <label for="check-21">Todas as imagens são relevantes para o conteúdo</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-22">
+                        <label for="check-22">As imagens têm boa qualidade (não pixelizadas)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-23">
+                        <label for="check-23">As imagens estão corretamente dimensionadas (não distorcidas)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-24">
+                        <label for="check-24">Citei a fonte de todas as imagens na bibliografia</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-25">
+                        <label for="check-25">Os gráficos/tabelas são claros e legíveis</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-26">
+                        <label for="check-26">Não uso demasiadas imagens num só diapositivo</label>
+                    </div>
+                </div>
+
+                <h3>Animações e Transições</h3>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-27">
+                        <label for="check-27">As animações têm um propósito claro</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-28">
+                        <label for="check-28">Uso a mesma transição em toda a apresentação</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-29">
+                        <label for="check-29">As animações são rápidas (0,5-1 segundo)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-30">
+                        <label for="check-30">Não exagerei nas animações</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-31">
+                        <label for="check-31">Não uso efeitos sonoros</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-32">
+                        <label for="check-32">Testei todas as animações e funcionam bem</label>
+                    </div>
+                </div>
+
+                <h3>Conteúdo Académico</h3>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-33">
+                        <label for="check-33">A informação é precisa e correta</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-34">
+                        <label for="check-34">Cito todas as fontes consultadas</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-35">
+                        <label for="check-35">Não há plágio (tudo está nas minhas palavras)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-36">
+                        <label for="check-36">Os dados estatísticos têm fonte</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-37">
+                        <label for="check-37">O nível de complexidade é adequado para a audiência</label>
+                    </div>
+                </div>
+
+                <h3>Preparação para Apresentar</h3>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-38">
+                        <label for="check-38">Pratiquei a apresentação em voz alta</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-39">
+                        <label for="check-39">Cronometrei e caibo no tempo estabelecido</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-40">
+                        <label for="check-40">Preparei notas de apoio (se necessário)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-41">
+                        <label for="check-41">Testei a apresentação no computador final</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-42">
+                        <label for="check-42">Tenho cópia de segurança (pen USB, email, cloud)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-43">
+                        <label for="check-43">Sei responder a possíveis perguntas sobre o tema</label>
+                    </div>
+                </div>
+
+                <h3>Verificações Técnicas</h3>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-44">
+                        <label for="check-44">Todos os diapositivos aparecem corretamente</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-45">
+                        <label for="check-45">Todas as imagens carregam</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-46">
+                        <label for="check-46">Os vídeos funcionam (se houver)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-47">
+                        <label for="check-47">Os links externos funcionam (se houver)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-48">
+                        <label for="check-48">O ficheiro abre no computador da escola</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check-49">
+                        <label for="check-49">Tenho versão PDF como backup</label>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Parabéns! 🎉</h4>
+                    <p>Se marcaste todas as caixas, a tua apresentação está pronta! Agora é só apresentar com confiança.</p>
+                    <p><strong>Lembra-te:</strong> Uma boa apresentação resulta de bom planeamento, design cuidado e prática. Não há segredos - apenas trabalho bem feito!</p>
+                </div>
+
+                <h3>Critérios de Avaliação Comuns</h3>
+                <p>A maioria dos professores avalia apresentações segundo estes critérios. Usa-os como guia:</p>
+
+                <table>
+                    <tr>
+                        <th>Critério</th>
+                        <th>O Que Avaliam</th>
+                        <th>Como Destacar</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Conteúdo</strong></td>
+                        <td>Rigor, profundidade, relevância</td>
+                        <td>Informação correta, bem pesquisada e relevante</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Organização</strong></td>
+                        <td>Estrutura lógica, clareza</td>
+                        <td>Introdução, desenvolvimento e conclusão claros</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Design</strong></td>
+                        <td>Aspeto visual, legibilidade</td>
+                        <td>Profissional, limpo, fácil de ler</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Comunicação</strong></td>
+                        <td>Clareza oral, postura, gestão do tempo</td>
+                        <td>Confiante, claro, dentro do tempo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Recursos Visuais</strong></td>
+                        <td>Uso de imagens, gráficos, vídeos</td>
+                        <td>Elementos visuais relevantes e bem integrados</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fontes</strong></td>
+                        <td>Bibliografia, citações</td>
+                        <td>Fontes credíveis, bem citadas</td>
+                    </tr>
+                </table>
+
+                <div class="example-box">
+                    <h4>Recursos Adicionais</h4>
+                    <p><strong>Onde Aprender Mais:</strong></p>
+                    <ul>
+                        <li><strong>YouTube:</strong> Procura "como fazer apresentações PowerPoint" ou "presentation skills"</li>
+                        <li><strong>Sites de templates:</strong> SlidesCarnival, SlidesGo (gratuitos)</li>
+                        <li><strong>Inspiração:</strong> Vê apresentações TED Talks para exemplos de boa comunicação</li>
+                        <li><strong>Prática:</strong> Quanto mais apresentações fizeres, melhor vais ficar!</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <h4>Erros Que Podem Custar Nota</h4>
+                    <ul>
+                        <li>❌ Plágio (copiar sem citar)</li>
+                        <li>❌ Não ter bibliografia</li>
+                        <li>❌ Ultrapassar muito o tempo</li>
+                        <li>❌ Ler os diapositivos</li>
+                        <li>❌ Erros ortográficos graves</li>
+                        <li>❌ Informação incorreta</li>
+                        <li>❌ Design ilegível ou não profissional</li>
+                    </ul>
+                </div>
+
+                <h3>Dicas Finais dos Professores</h3>
+
+                <div class="step-card">
+                    <h4>💬 O Que os Professores Querem Ver:</h4>
+                    <ul>
+                        <li>✅ <strong>Que percebeste o tema</strong> - não decoraste, compreendeste</li>
+                        <li>✅ <strong>Pensamento crítico</strong> - não só fatos, mas análise</li>
+                        <li>✅ <strong>Esforço e dedicação</strong> - trabalho cuidado</li>
+                        <li>✅ <strong>Capacidade de comunicar</strong> - explicar claramente</li>
+                        <li>✅ <strong>Originalidade</strong> - perspetiva própria</li>
+                        <li>✅ <strong>Profissionalismo</strong> - levar a sério</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <h4>🎯 Para Nota Máxima:</h4>
+                    <ol>
+                        <li><strong>Vai além do básico:</strong> Acrescenta algo interessante (exemplo real, curiosidade, conexão atual)</li>
+                        <li><strong>Mostra domínio:</strong> Responde a perguntas com confiança</li>
+                        <li><strong>Envolve a audiência:</strong> Faz uma pergunta, usa exemplo do dia-a-dia</li>
+                        <li><strong>Apresentação impecável:</strong> Zero erros, design profissional</li>
+                        <li><strong>Gestão perfeita do tempo:</strong> Nem muito curto nem muito longo</li>
+                        <li><strong>Fontes de qualidade:</strong> Não só Wikipédia!</li>
+                    </ol>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Última Palavra de Motivação 💪</h4>
+                    <p>Fazer apresentações é uma competência para a vida! Vais usar isto:</p>
+                    <ul>
+                        <li>No secundário</li>
+                        <li>Na universidade</li>
+                        <li>No trabalho</li>
+                        <li>Em projetos pessoais</li>
+                    </ul>
+                    <p><strong>Quanto mais praticares, melhor vais ficar!</strong> Cada apresentação é uma oportunidade de melhorar. Não tenhas medo de errar - aprende com cada experiência.</p>
+                    <p style="text-align: center; font-size: 1.2em; margin-top: 20px;"><strong>Boa sorte! Vais conseguir! 🌟</strong></p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p><strong>Guia Completo: Como Fazer Apresentações Escolares</strong></p>
+            <p>Desenvolvido para alunos do 3.º ciclo do Ensino Básico em Portugal</p>
+            <p style="margin-top: 20px; font-size: 0.9em;">📚 Estuda com método | 🎨 Cria com criatividade | 🎤 Apresenta com confiança</p>
+        </footer>
+    </div>
+
+    <script>
+        let currentSection = 0;
+        const totalSections = 9;
+
+        function showSection(index) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(`section-${index}`).classList.add('active');
+            
+            // Update navigation buttons
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            currentSection = index;
+            updateProgress();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextSection() {
+            if (currentSection < totalSections - 1) {
+                showSection(currentSection + 1);
+            }
+        }
+
+        function prevSection() {
+            if (currentSection > 0) {
+                showSection(currentSection - 1);
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentSection + 1) / totalSections) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') {
+                nextSection();
+            } else if (e.key === 'ArrowLeft') {
+                prevSection();
+            }
+        });
+
+        // Add navigation buttons at the bottom of each section
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                const navDiv = document.createElement('div');
+                navDiv.className = 'navigation-buttons';
+                
+                if (index > 0) {
+                    const prevBtn = document.createElement('button');
+                    prevBtn.className = 'nav-button prev';
+                    prevBtn.innerHTML = '← Anterior';
+                    prevBtn.onclick = prevSection;
+                    navDiv.appendChild(prevBtn);
+                } else {
+                    navDiv.appendChild(document.createElement('div'));
+                }
+                
+                if (index < totalSections - 1) {
+                    const nextBtn = document.createElement('button');
+                    nextBtn.className = 'nav-button next';
+                    nextBtn.innerHTML = 'Seguinte →';
+                    nextBtn.onclick = nextSection;
+                    navDiv.appendChild(nextBtn);
+                } else {
+                    const finishBtn = document.createElement('button');
+                    finishBtn.className = 'nav-button next';
+                    finishBtn.innerHTML = '✓ Concluir';
+                    finishBtn.onclick = () => {
+                        alert('Parabéns! Terminaste o guia completo. Agora é hora de criar a tua apresentação incrível! 🎉');
+                        showSection(0);
+                    };
+                    navDiv.appendChild(finishBtn);
+                }
+                
+                section.appendChild(navDiv);
+            });
+
+            // Initialize progress
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
